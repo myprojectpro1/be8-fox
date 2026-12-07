@@ -25,9 +25,6 @@ BOARD_EXCLUDE_KERNEL_FROM_RECOVERY_IMAGE := false
 TARGET_NO_RECOVERY := false
 TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/recovery.fstab
 # Partitions dynamiques (super)
-BOARD_SUPER_PARTITION_GROUPS := main
-BOARD_BUILD_SUPER_IMAGE_BY_DEFAULT := false
-BOARD_MAIN_PARTITION_LIST := system system_ext vendor product
 # Verified boot
 BOARD_AVB_ENABLE := true
 BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --flags 3
