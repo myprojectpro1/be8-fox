@@ -36,7 +36,7 @@ jobs:
           set +e
           source build/envsetup.sh
           export ALLOW_MISSING_DEPENDENCIES=true LC_ALL=C FOX_BUILD_DEVICE=BE8
-          mkdir -p out/target/product/BE8/root; lunch twrp_BE8-eng && mka adbd bootimage -j$(nproc)
+          mkdir -p out/target/product/BE8/root; lunch twrp_BE8-eng && mka adbd bootimage -j$(nproc) || { mkdir -p out/target/product/BE8/root; mka adbd bootimage -j$(nproc); }
       - name: Verifier le ramdisk
         run: |
           python3 $GITHUB_WORKSPACE/tree/tools/verify.py ~/fox/out/target/product/BE8/boot.img
