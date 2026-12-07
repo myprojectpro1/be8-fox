@@ -37,10 +37,18 @@ jobs:
           source build/envsetup.sh
           export ALLOW_MISSING_DEPENDENCIES=true LC_ALL=C FOX_BUILD_DEVICE=BE8
           mkdir -p out/target/product/BE8/root; lunch twrp_BE8-eng && mka adbd bootimage -j$(nproc)
+      - name: Verifier le ramdisk
+        run: |
+          python3 $GITHUB_WORKSPACE/tree/tools/verify.py ~/fox/out/target/product/BE8/boot.img
+      - name: Reconstruire avec en-tete et kernel d'origine
+        run: |
+          T=$GITHUB_WORKSPACE/tree
+          O=~/fox/out/target/product/BE8
+          python3 $T/tools/repack.py $O/boot.img $T/prebuilt/orig_header.bin $T/prebuilt/kernel $O/boot_fixed.img
+          python3 $T/tools/verify.py $O/boot_fixed.img
       - uses: actions/upload-artifact@v4
         with:
           name: OrangeFox-BE8
           path: |
+            ~/fox/out/target/product/BE8/boot_fixed.img
             ~/fox/out/target/product/BE8/boot.img
-            ~/fox/out/target/product/BE8/recovery.img
-            ~/fox/out/target/product/BE8/OrangeFox*.zip
