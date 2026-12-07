@@ -16,8 +16,8 @@ BOARD_KERNEL_PAGESIZE := 2048
 BOARD_KERNEL_OFFSET := 0x00008000
 BOARD_RAMDISK_OFFSET := 0x11b00000
 BOARD_TAGS_OFFSET := 0x07880000
-BOARD_BOOT_HEADER_VERSION := 2
-BOARD_MKBOOTIMG_ARGS := --header_version 2 --base 0x40000000 --kernel_offset 0x00008000 --ramdisk_offset 0x11b00000 --tags_offset 0x07880000 --pagesize 2048 --board "CY-BE8-XQ662"
+BOARD_BOOT_HEADER_VERSION := 1
+BOARD_MKBOOTIMG_ARGS := --header_version 1 --base 0x40000000 --kernel_offset 0x00008000 --ramdisk_offset 0x11b00000 --tags_offset 0x07880000 --pagesize 2048 --board "CY-BE8-XQ662"
 BOARD_BOOTIMAGE_PARTITION_SIZE := 33554432
 # Recovery dans boot (pas de partition recovery) + fastbootd
 BOARD_USES_RECOVERY_AS_BOOT := true
