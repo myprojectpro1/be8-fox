@@ -1,0 +1,45 @@
+name: Build OrangeFox BE8
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Libérer de l'espace
+        uses: jlumbroso/free-disk-space@main
+        with:
+          tool-cache: true
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: false
+      - name: Dépendances
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y git-core gnupg flex bison build-essential zip curl zlib1g-dev libc6-dev-i386 libncurses5 x11proto-core-dev libx11-dev lib32z1-dev libgl1-mesa-dev libxml2-utils xsltproc unzip fontconfig python3 python-is-python3 rsync bc aria2
+          mkdir -p ~/bin && curl -s https://storage.googleapis.com/git-repo-downloads/repo > ~/bin/repo && chmod a+x ~/bin/repo
+      - uses: actions/checkout@v4
+        with:
+          path: tree
+      - name: Sync OrangeFox 12.1
+        run: |
+          git config --global user.name "ci" && git config --global user.email "ci@example.com"
+          git clone https://gitlab.com/OrangeFox/sync.git ~/sync
+          cd ~/sync && PATH=$HOME/bin:$PATH ./orangefox_sync.sh --branch 12.1 --path ~/fox
+      - name: Device tree
+        run: |
+          mkdir -p ~/fox/device/tecno/BE8
+          cp -r $GITHUB_WORKSPACE/tree/. ~/fox/device/tecno/BE8/
+          rm -rf ~/fox/device/tecno/BE8/.git ~/fox/device/tecno/BE8/.github
+      - name: Build
+        run: |
+          cd ~/fox
+          set +e
+          source build/envsetup.sh
+          export ALLOW_MISSING_DEPENDENCIES=true LC_ALL=C FOX_BUILD_DEVICE=BE8
+          lunch twrp_BE8-eng && mka bootimage -j$(nproc)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OrangeFox-BE8
+          path: |
+            ~/fox/out/target/product/BE8/boot.img
+            ~/fox/out/target/product/BE8/OrangeFox*.zip
