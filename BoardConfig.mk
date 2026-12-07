@@ -1,10 +1,10 @@
 DEVICE_PATH := device/tecno/BE8
 # Arch (userspace 32 bits : ro.product.cpu.abi=armeabi-v7a)
 TARGET_ARCH := arm
-TARGET_ARCH_VARIANT := armv7-a-neon
+TARGET_ARCH_VARIANT := armv8-a
 TARGET_CPU_ABI := armeabi-v7a
 TARGET_CPU_ABI2 := armeabi
-TARGET_CPU_VARIANT := cortex-a53
+TARGET_CPU_VARIANT := generic
 TARGET_BOARD_PLATFORM := mt6761
 TARGET_BOOTLOADER_BOARD_NAME := TECNO-BE8
 TARGET_NO_BOOTLOADER := true
